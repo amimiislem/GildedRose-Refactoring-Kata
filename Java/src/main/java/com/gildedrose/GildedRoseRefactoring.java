@@ -1,6 +1,9 @@
 package com.gildedrose;
 
 class GildedRoseRefactoring {
+    public static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    public static final String BRIE = "Aged Brie";
+    public static final String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
     Item[] items;
 
     public GildedRoseRefactoring(Item[] items) {
@@ -9,50 +12,48 @@ class GildedRoseRefactoring {
 
     public void updateQuality() {
         for (Item item : items) {
-            if ("Aged Brie".equals(item.name)
-                || "Backstage passes to a TAFKAL80ETC concert".equals(item.name)) {
-                    if (item.quality < 50) {
-                        item.quality++;
-
-                        if ("Backstage passes to a TAFKAL80ETC concert".equals(item.name)) {
-                            if (item.sellIn < 11) {
-                                if (item.quality < 50) {
-                                    item.quality++;
-                                }
-                            }
-
-                            if (item.sellIn < 6) {
-                                if (item.quality < 50) {
-                                    item.quality++;
-                                }
-                            }
+            if (SULFURAS.equals(item.name)) {
+                continue;
+            }
+            // quality
+            if (BRIE.equals(item.name)) {
+                if (item.quality < 50) {
+                    item.quality++;
+                }
+            } else if (BACKSTAGE_PASSES.equals(item.name)) {
+                if (item.quality < 50) {
+                    item.quality++;
+                    if (item.sellIn < 11) {
+                        if (item.quality < 50) {
+                            item.quality++;
                         }
                     }
-                } else {
-                if (item.quality > 0) {
-                    if (!"Sulfuras, Hand of Ragnaros".equals(item.name)) {
-                        item.quality--;
+                    if (item.sellIn < 6) {
+                        if (item.quality < 50) {
+                            item.quality++;
+                        }
                     }
                 }
-            }
 
-            if (!"Sulfuras, Hand of Ragnaros".equals(item.name)) {
-                item.sellIn--;
+            } else {
+                if (item.quality > 0) {
+                    item.quality--;
+                }
             }
+            // sellIn
 
+            item.sellIn--;
             if (item.sellIn < 0) {
-                if ("Aged Brie".equals(item.name)) {
+                if (BRIE.equals(item.name)) {
                     if (item.quality < 50) {
                         item.quality++;
                     }
                 } else {
-                    if ("Backstage passes to a TAFKAL80ETC concert".equals(item.name)) {
+                    if (BACKSTAGE_PASSES.equals(item.name)) {
                         item.quality = 0;
                     } else {
                         if (item.quality > 0) {
-                            if (!"Sulfuras, Hand of Ragnaros".equals(item.name)) {
-                                item.quality--;
-                            }
+                            item.quality--;
                         }
                     }
                 }
