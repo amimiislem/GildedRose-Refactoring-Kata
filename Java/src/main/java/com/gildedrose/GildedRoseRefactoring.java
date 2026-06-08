@@ -15,47 +15,35 @@ class GildedRoseRefactoring {
             if (SULFURAS.equals(item.name)) {
                 continue;
             }
-            // quality
+            item.sellIn--;
+
             if (BRIE.equals(item.name)) {
                 if (item.quality < 50) {
+                    item.quality++;
+                }
+                if (item.sellIn < 0 && item.quality < 50) {
                     item.quality++;
                 }
             } else if (BACKSTAGE_PASSES.equals(item.name)) {
                 if (item.quality < 50) {
                     item.quality++;
-                    if (item.sellIn < 11) {
-                        if (item.quality < 50) {
-                            item.quality++;
-                        }
+                    if (item.sellIn < 10 && item.quality < 50) {
+                        item.quality++;
                     }
-                    if (item.sellIn < 6) {
-                        if (item.quality < 50) {
-                            item.quality++;
-                        }
+                    if (item.sellIn < 5 && item.quality < 50) {
+                        item.quality++;
                     }
+                }
+                if (item.sellIn < 0) {
+                    item.quality = 0;
                 }
 
             } else {
                 if (item.quality > 0) {
                     item.quality--;
                 }
-            }
-            // sellIn
-
-            item.sellIn--;
-            if (item.sellIn < 0) {
-                if (BRIE.equals(item.name)) {
-                    if (item.quality < 50) {
-                        item.quality++;
-                    }
-                } else {
-                    if (BACKSTAGE_PASSES.equals(item.name)) {
-                        item.quality = 0;
-                    } else {
-                        if (item.quality > 0) {
-                            item.quality--;
-                        }
-                    }
+                if (item.sellIn < 0 && item.quality > 0) {
+                    item.quality--;
                 }
             }
         }
