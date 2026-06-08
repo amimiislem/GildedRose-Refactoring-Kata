@@ -18,34 +18,45 @@ class GildedRoseRefactoring {
             item.sellIn--;
 
             if (BRIE.equals(item.name)) {
-                if (item.quality < 50) {
-                    item.quality++;
-                }
-                if (item.sellIn < 0 && item.quality < 50) {
-                    item.quality++;
-                }
+                brieItem(item);
             } else if (BACKSTAGE_PASSES.equals(item.name)) {
-                if (item.quality < 50) {
-                    item.quality++;
-                    if (item.sellIn < 10 && item.quality < 50) {
-                        item.quality++;
-                    }
-                    if (item.sellIn < 5 && item.quality < 50) {
-                        item.quality++;
-                    }
-                }
-                if (item.sellIn < 0) {
-                    item.quality = 0;
-                }
-
+                backStagePassesItem(item);
             } else {
-                if (item.quality > 0) {
-                    item.quality--;
-                }
-                if (item.sellIn < 0 && item.quality > 0) {
-                    item.quality--;
-                }
+                normalItem(item);
             }
+        }
+    }
+
+    private void brieItem(Item item) {
+        if (item.quality < 50) {
+            item.quality++;
+        }
+        if (item.sellIn < 0 && item.quality < 50) {
+            item.quality++;
+        }
+    }
+
+    private void backStagePassesItem(Item item) {
+        if (item.quality < 50) {
+            item.quality++;
+            if (item.sellIn < 10 && item.quality < 50) {
+                item.quality++;
+            }
+            if (item.sellIn < 5 && item.quality < 50) {
+                item.quality++;
+            }
+        }
+        if (item.sellIn < 0) {
+            item.quality = 0;
+        }
+    }
+
+    private void normalItem(Item item) {
+        if (item.quality > 0) {
+            item.quality--;
+        }
+        if (item.sellIn < 0 && item.quality > 0) {
+            item.quality--;
         }
     }
 }
