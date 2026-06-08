@@ -7,11 +7,7 @@ public class BrieStrategy implements BaseStrategy {
     @Override
     public void apply(Item item) {
         item.sellIn--;
-        if (item.quality < 50) {
-            item.quality++;
-        }
-        if (item.sellIn < 0 && item.quality < 50) {
-            item.quality++;
-        }
+        int increase = (item.sellIn < 0) ? 2 : 1;
+        item.quality = Math.min(50, item.quality + increase);
     }
 }

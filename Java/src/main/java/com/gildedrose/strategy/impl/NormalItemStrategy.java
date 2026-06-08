@@ -7,12 +7,8 @@ public class NormalItemStrategy implements BaseStrategy {
     @Override
     public void apply(Item item) {
         item.sellIn--;
-        if (item.quality > 0) {
-            item.quality--;
-        }
-        if (item.sellIn < 0 && item.quality > 0) {
-            item.quality--;
-        }
+        int decrease = (item.sellIn < 0) ? 2 : 1;
+        item.quality = Math.max(0, item.quality - decrease);
     }
 
 
