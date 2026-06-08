@@ -10,6 +10,7 @@ public enum ItemType {
     SULFURAS("Sulfuras, Hand of Ragnaros", new SulfurasStrategy()),
     BACKSTAGE_PASSES("Backstage passes to a TAFKAL80ETC concert", new BackStagePassesStrategy()),
     BRIE("Aged Brie", new BrieStrategy()),
+    CONJURED("Conjured Mana Cake",new ConjuredItemStrategy()),
     NORMAL_ITEM("", new NormalItemStrategy());
 
 
